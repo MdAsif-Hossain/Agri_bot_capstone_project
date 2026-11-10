@@ -141,8 +141,11 @@ export default function MessageBubble({ message: m, onFollowUp, onRetry }: { mes
                         </div>
                     )}
 
-                    {/* Content — English rendered as markdown; Bengali (translated
-                        prose) kept as plain wrapped text. */}
+                    {/* Content — both tabs rendered as markdown. The Bengali answer
+                        keeps the English markdown structure ("**Header:**", "- bullet")
+                        because BanglaTranslator.translate_en_to_bn translates line by
+                        line and re-applies the markers; showing it as plain text left
+                        raw "**" and "- " visible. */}
                     <motion.div
                         key={tab}
                         initial={{ opacity: 0 }}
@@ -150,9 +153,7 @@ export default function MessageBubble({ message: m, onFollowUp, onRetry }: { mes
                         transition={{ duration: 0.2 }}
                         className="p-5"
                     >
-                        {tab === "en"
-                            ? <Markdown>{content}</Markdown>
-                            : <div className="text-[15px] leading-relaxed whitespace-pre-wrap">{content}</div>}
+                        <Markdown>{content}</Markdown>
                     </motion.div>
 
                     {/* Image findings (CNN keywords + predictions + thumbnail) */}

@@ -193,9 +193,12 @@ class BanglaTranslator:
 
             def _bold(inner: str) -> str:
                 # Preserve a trailing colon inside the bold span when present.
+                # Strip the translation: "** লক্ষণ:**" (space after the opening
+                # marker) is not bold in CommonMark, so the frontend would show
+                # the raw asterisks.
                 if inner.endswith(":"):
-                    return f"**{self._translate_block(inner[:-1], max_length, num_beams)}:**"
-                return f"**{self._translate_block(inner, max_length, num_beams)}**"
+                    return f"**{self._translate_block(inner[:-1], max_length, num_beams).strip()}:**"
+                return f"**{self._translate_block(inner, max_length, num_beams).strip()}**"
 
             if header:
                 out_lines.append(_bold(header.group(1)))
