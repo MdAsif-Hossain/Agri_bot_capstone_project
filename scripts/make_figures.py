@@ -400,7 +400,6 @@ def fig4_latency():
                 f"{label}: p50 {p50/1000:.1f}\\,s, p95 {p95/1000:.1f}\\,s".replace("\\,", " "),
                 va="center", ha="left", fontsize=8, fontweight="bold")
 
-    speedup = cpu_p50 / gpu_p50 if gpu_p50 else 0
     ax.set_xlim(0, max(bar_ends) * 1.20)
     ax.set_ylim(-0.6, 1.6)
     ax.set_yticks([1.0, 0.0])
