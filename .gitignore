@@ -191,3 +191,14 @@ evaluation/results/
 
 # Q1 journal submission bundle (manuscript + figures) — never tracked
 journal_q1/
+
+# =============================================================================
+# Paper sources, drafts and page renders (kept private, never published here)
+# =============================================================================
+*.tex
+*.bib
+*.bst
+*.cls
+tmp/
+Claude outputs/
+.playwright-mcp/
